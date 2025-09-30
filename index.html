@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMA CGM - Tracking Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #002b5c;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #002b5c;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #002b5c;
+      color: white;
+    }
+    .progress-bar {
+      margin: 20px 0;
+      background: #eee;
+      border-radius: 30px;
+      overflow: hidden;
+      height: 30px;
+    }
+    .progress {
+      width: 80%; /* Example */
+      background: #0073e6;
+      height: 100%;
+      line-height: 30px;
+      color: white;
+      text-align: center;
+      font-weight: bold;
+    }
+    .map {
+      margin-top: 20px;
+      height: 350px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      background: #002b5c;
+      color: white;
+      border-radius: 0 0 10px 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CMA CGM Tracking Portal</h1>
+  </header>
+
+  <div class="container">
+    <h2>Tracking Details</h2>
+    <p><strong>Tracking Number:</strong> <span id="tracking-code"></span></p>
+
+    <table>
+      <tr>
+        <th>Sender</th>
+        <td>Min Jun, London, mjun2327@gmail.com, +44 7985 293148</td>
+      </tr>
+      <tr>
+        <th>Receiver</th>
+        <td>Daniela Cuellar, San Rafael Street, Valencia, Colombia, +57 313 4819998</td>
+      </tr>
+      <tr>
+        <th>Delivery Date</th>
+        <td>3rd July 2025</td>
+      </tr>
+      <tr>
+        <th>Package Info</th>
+        <td>23kg, Freight, Destination: Colombia</td>
+      </tr>
+    </table>
+
+    <div class="progress-bar">
+      <div class="progress">Customs 80%</div>
+    </div>
+
+    <div class="map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d3976.8449335153803!2d-74.16843268523787!3d4.698056743212702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x8e3f9e299a8d1d9f%3A0x9e6d9b87a1f4b7b7!2sJos%C3%A9%20Mar%C3%ADa%20C%C3%B3rdova%20International%20Airport!3m2!1d6.1645364!2d-75.4231102!4m5!1s0x8e3f99fbb5a16f8f%3A0x6f61b85d34ed2a59!2sCra.%2087%20Bis%20%2357-83%2C%20Bosa%2C%20Bogot%C3%A1!3m2!1d4.6097102!2d-74.081749!5e0!3m2!1sen!2s!4v1690212323244"
+        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+
+  <footer>
+    THANKS FOR USING CMA-CGM
+  </footer>
+
+  <script>
+    // Get tracking code from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const tracking = urlParams.get('tracking');
+    document.getElementById('tracking-code').textContent = tracking;
+  </script>
+
+</body>
+</html>
